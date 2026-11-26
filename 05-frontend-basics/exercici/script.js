@@ -20,6 +20,7 @@ const pets = [
 ];
 
 const petList = document.querySelector('#pet-list');
+const searchInput = document.querySelector('#search-input');
 
 function renderPetCard(pet, index) {
   return `
@@ -39,14 +40,8 @@ function renderPetCard(pet, index) {
   `;
 }
 
-function renderPets(pets) {
-  petList.innerHTML = '';
-
-  pets.forEach((pet, index) => {
-    petList.innerHTML += renderPetCard(pet, index);
-  });
-
-  const buttons = document.querySelectorAll('button');
+function addButtonEvents() {
+  const buttons = document.querySelectorAll('button[data-index]');
 
   buttons.forEach((button) => {
     button.addEventListener('click', () => {
@@ -55,13 +50,36 @@ function renderPets(pets) {
 
       details.classList.toggle('hidden');
 
-      if (details.classList.contains('hidden')) {
-        button.textContent = 'Ver más';
-      } else {
-        button.textContent = 'Ver menos';
-      }
+      button.textContent = details.classList.contains('hidden') ? 'Ver más' : 'Ver menos';
     });
   });
 }
+
+function renderPets(petsToRender) {
+  petList.innerHTML = '';
+
+  if (petsToRender.length === 0) {
+    petList.innerHTML = `
+      <p class="no-results">
+        No se encontraron mascotas.
+      </p>
+    `;
+    return;
+  }
+
+  petsToRender.forEach((pet, index) => {
+    petList.innerHTML += renderPetCard(pet, index);
+  });
+
+  addButtonEvents();
+}
+
+searchInput.addEventListener('input', () => {
+  const searchText = searchInput.value.toLowerCase();
+
+  const filteredPets = pets.filter((pet) => pet.name.toLowerCase().includes(searchText));
+
+  renderPets(filteredPets);
+});
 
 renderPets(pets);

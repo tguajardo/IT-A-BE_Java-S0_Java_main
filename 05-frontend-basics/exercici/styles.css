@@ -40,8 +40,28 @@ header p {
   }
 }
 
+.search-container {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+#search-input {
+  width: 300px;
+  max-width: 90%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
 .hidden {
   display: none;
+}
+
+.no-results {
+  font-size: 20px;
+  font-weight: bold;
+  color: #666;
 }
 
 .pet-details {
