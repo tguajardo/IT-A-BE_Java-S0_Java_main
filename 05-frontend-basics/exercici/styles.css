@@ -40,6 +40,14 @@ header p {
   }
 }
 
+.hidden {
+  display: none;
+}
+
+.pet-details {
+  margin: 15px 0;
+}
+
 .card {
   background-color: white;
   width: 260px;
@@ -48,8 +56,6 @@ header p {
 
   /* Ombra suau */
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-
-  transition: transform 0.2s ease;
 }
 
 .card:hover {
@@ -65,6 +71,11 @@ header p {
   margin-bottom: 8px;
 }
 
+.detail-card {
+  max-width: 600px;
+  margin: 30px auto;
+}
+
 button {
   margin-top: 12px;
   padding: 10px 16px;
@@ -74,8 +85,6 @@ button {
   color: white;
   font-weight: bold;
   cursor: pointer;
-
-  transition: background-color 0.3s ease;
 }
 
 /* Estat hover */
