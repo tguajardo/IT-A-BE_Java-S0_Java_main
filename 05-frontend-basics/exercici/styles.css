@@ -42,16 +42,18 @@ header p {
 
 .search-container {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 25px;
 }
 
 #search-input {
-  width: 300px;
-  max-width: 90%;
   padding: 10px;
+  width: 250px;
+  border-radius: 6px;
   border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 16px;
+}
+
+#clear-search {
+  margin-left: 10px;
 }
 
 .hidden {
@@ -64,8 +66,19 @@ header p {
   color: #666;
 }
 
+#results-count {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #555;
+}
+
 .pet-details {
   margin: 15px 0;
+}
+
+.selected {
+  border: 3px solid #3498db;
+  transform: scale(1.03);
 }
 
 .card {

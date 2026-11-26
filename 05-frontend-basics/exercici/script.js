@@ -21,6 +21,8 @@ const pets = [
 
 const petList = document.querySelector('#pet-list');
 const searchInput = document.querySelector('#search-input');
+const clearSearchButton = document.querySelector('#clear-search');
+const resultsCount = document.querySelector('#results-count');
 
 function renderPetCard(pet, index) {
   return `
@@ -45,6 +47,11 @@ function addButtonEvents() {
 
   buttons.forEach((button) => {
     button.addEventListener('click', () => {
+      document.querySelectorAll('.card').forEach((card) => card.classList.remove('selected'));
+
+      const card = button.closest('.card');
+      card.classList.add('selected');
+
       const index = button.dataset.index;
       const details = document.querySelector(`#details-${index}`);
 
@@ -57,6 +64,8 @@ function addButtonEvents() {
 
 function renderPets(petsToRender) {
   petList.innerHTML = '';
+
+  resultsCount.textContent = `Resultados encontrados: ${petsToRender.length}`;
 
   if (petsToRender.length === 0) {
     petList.innerHTML = `
@@ -80,6 +89,11 @@ searchInput.addEventListener('input', () => {
   const filteredPets = pets.filter((pet) => pet.name.toLowerCase().includes(searchText));
 
   renderPets(filteredPets);
+});
+
+clearSearchButton.addEventListener('click', () => {
+  searchInput.value = '';
+  renderPets(pets);
 });
 
 renderPets(pets);
